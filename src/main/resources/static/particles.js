@@ -10,8 +10,8 @@ canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 
 addEventListener("pointermove", function (e) {
-    mouse.x = e.pageX;
-    mouse.y = e.pageY;
+    mouse.x = e.pageX - this.window.scrollX;
+    mouse.y = e.pageY - this.window.scrollY;
 
     if (e.pointerType == "mouse") {
         mouse.present = true;
