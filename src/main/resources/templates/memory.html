@@ -1,0 +1,14 @@
+<div th:fragment="memory" th:replace="~{elements :: panel ('memory', 'Memory', ~{:: memory-body})}"><th:block th:ref="memory-body">
+    <script src="memory.js" type="module"></script>
+
+    <div th:replace="~{elements :: group ('memory-ram', ~{:: memory-ram-body})}"><th:block th:ref="memory-ram-body">
+        <div th:replace="~{elements :: data ('memory-ram-total', 'Total RAM')}"></div>
+        <div th:replace="~{elements :: data ('memory-ram-used', 'Used/Non-free RAM')}"></div>
+        <div th:replace="~{elements :: data ('memory-ram-free', 'Free RAM')}"></div>
+    </th:block></div>
+
+    <div th:replace="~{elements :: group ('memory-swap', ~{:: memory-swap-body})}"><th:block th:ref="memory-swap-body">
+        <div th:replace="~{elements :: data ('memory-swap-total', 'Total Swap')}"></div>
+        <div th:replace="~{elements :: data ('memory-swap-used', 'Used Swap')}"></div>
+    </th:block></div>
+</th:block></div>
