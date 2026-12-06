@@ -6,7 +6,6 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -27,10 +26,6 @@ public class CacheProvider {
         this.pathResolver = pathResolver;
     }
 
-    // We explicitly filter for non-null elements in the
-    // stream. Even if we didn't, items inside a directory
-    // should always have a filename either way.
-    @SuppressWarnings("null")
     public Set<Cache> getCache(int cpuId) {
         Path cacheDir = pathResolver.resolve(SYS_CPU_CACHE_DIR_TEMPLATE, cpuId);
 
@@ -39,7 +34,6 @@ public class CacheProvider {
         ) {
             return paths.filter(Files::isDirectory)
                 .map(Path::getFileName)
-                .filter(Objects::nonNull)
                 .map(Path::toString)
                 .filter(path -> path.startsWith("index"))
                 .map(index -> readCache(cacheDir, index))
