@@ -90,6 +90,7 @@ p {
 
 .label {
     float: left;
+    margin-right: 10px;
     font-weight: 500;
 }
 
