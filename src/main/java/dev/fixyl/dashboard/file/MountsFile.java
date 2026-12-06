@@ -8,43 +8,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
 import org.springframework.stereotype.Component;
 
 @Component
 public class MountsFile extends CompositeListFile<MountsFile.Mount> {
-
-    private static final Set<String> FILESYSTEMS = Set.of(
-        "ext2",
-        "ext3",
-        "ext4",
-        "xfs",
-        "btrfs",
-        "f2fs",
-        "jfs",
-        "reiserfs",
-        "nilfs2",
-        "bcachefs",
-        "ntfs",
-        "ntfs3",
-        "vfat",
-        "msdos",
-        "exfat",
-        "zfs",
-        "ufs",
-        "hfs",
-        "hfsplus",
-        "minix",
-        "sysv",
-        "adfs",
-        "affs",
-        "iso9660",
-        "udf",
-        "squashfs",
-        "erofs",
-        "cramfs"
-    );
 
     private final Path mountsFilePath;
 
@@ -67,7 +35,7 @@ public class MountsFile extends CompositeListFile<MountsFile.Mount> {
             while ((line = reader.readLine()) != null) {
                 String[] splitLines = line.split("\\s+");
 
-                if (splitLines.length != 6 || !FILESYSTEMS.contains(splitLines[2])) {
+                if (splitLines.length != 6) {
                     continue;
                 }
 

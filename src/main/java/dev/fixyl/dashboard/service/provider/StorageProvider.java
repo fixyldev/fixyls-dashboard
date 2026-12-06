@@ -6,6 +6,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import org.springframework.stereotype.Component;
 
@@ -15,6 +16,18 @@ import dev.fixyl.dashboard.file.MountsFile.Mount;
 @Component
 public class StorageProvider {
 
+    private static final Set<String> FILESYSTEMS = Set.of(
+        "ext2",
+        "ext3",
+        "ext4",
+        "btrfs",
+        "xfs",
+        "zfs",
+        "ntfs",
+        "vfat",
+        "exfat"
+    );
+
     private final MountsFile mountsFile;
 
     public StorageProvider(final MountsFile mountsFile) {
@@ -22,7 +35,11 @@ public class StorageProvider {
     }
 
     public List<Mount> getMounts() {
-        return mountsFile.getMounts();
+        return mountsFile.getMounts()
+            .stream()
+            // Make this filter more sophisticated in the future
+            .filter(mount -> FILESYSTEMS.contains(mount.fs()))
+            .toList();
     }
 
     public Optional<FileStoreStats> getFileStoreStats(final Path pathOfFileStore) {
