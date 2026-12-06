@@ -112,7 +112,7 @@ export class DynamicData {
         setElementVisibility(this.#id, visible);
         if (!visible) { return; }
 
-        if (!arraysEquals(newKeys, this.#keys)) {
+        if (!_.isEqual(newKeys, this.#keys)) {
             this.#updateLabels(newKeys);
             this.#keys = newKeys;
         }
@@ -150,6 +150,71 @@ export class DynamicData {
 
 }
 
+export class DynamicListData {
+
+    #id;
+    #elements = [];
+    #elementToLabel;
+    #elementToValue;
+    #elementToLabelTooltip;
+    #elementToValueTooltip;
+
+    constructor(
+        id,
+        elementToLabel = el => el,
+        elementToValue = el => el,
+        elementToLabelTooltip = undefined,
+        elementToValueTooltip = undefined,
+    ) {
+        this.#id = id;
+        this.#elementToLabel = elementToLabel;
+        this.#elementToValue = elementToValue;
+        this.#elementToLabelTooltip = elementToLabelTooltip;
+        this.#elementToValueTooltip = elementToValueTooltip;
+    }
+
+    update(newList) {
+        const newElements = newList;
+        const visible = newElements.length !== 0;
+        setElementVisibility(this.#id, visible);
+        if (!visible) { return; }
+
+        if (!_.isEqual(newElements, this.#elements)) {
+            this.#updateElements(newElements);
+            this.#elements = newElements;
+        }
+    }
+
+    #updateElements(newElements) {
+        const container = document.getElementById(this.#id);
+        let difference = newElements.length - this.#elements.length;
+
+        for (; difference > 0; difference--) {
+            container.appendChild(createDataElement());
+        }
+        for (; difference < 0; difference++) {
+            container.querySelector(":scope > .data")?.remove();
+        }
+
+        const labels = container.querySelectorAll(`:scope > .data > .label`);
+        const values = container.querySelectorAll(`:scope > .data > .value`);
+        const size = Math.min(labels.length, values.length, newElements.length);
+
+        for (let index = 0; index < size; index++) {
+            labels[index].textContent = this.#elementToLabel(newElements[index]);
+            values[index].textContent = this.#elementToValue(newElements[index]);
+
+            if (this.#elementToLabelTooltip) {
+                labels[index].title = this.#elementToLabelTooltip(newElements[index]);
+            }
+            if (this.#elementToValueTooltip) {
+                values[index].title = this.#elementToValueTooltip(newElements[index]);
+            }
+        }
+    }
+
+}
+
 function createDataElement() {
     const labelElement = document.createElement("p");
     labelElement.classList.add("label");
@@ -164,9 +229,4 @@ function createDataElement() {
     dataElement.appendChild(valueElement);
 
     return dataElement;
-}
-
-function arraysEquals(array1, array2) {
-    return array1.length === array2.length
-        && array1.every((value, index) => value === array2[index]);
 }

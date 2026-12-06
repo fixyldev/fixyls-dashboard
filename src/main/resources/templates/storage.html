@@ -1,0 +1,7 @@
+<div th:fragment="storage" th:replace="~{elements :: panel ('storage', 'Storage', ~{:: storage-body})}"><th:block th:ref="storage-body">
+    <script src="storage.js" type="module"></script>
+
+    <div th:replace="~{elements :: group ('storage-mounts', ~{:: storage-mounts-body})}"><th:block th:ref="storage-mounts-body">
+        <div th:replace="~{elements :: dynamic-data ('storage-mount')}"></div>
+    </th:block></div>
+</th:block></div>
