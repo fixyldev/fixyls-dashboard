@@ -1,0 +1,7 @@
+<div th:fragment="temp" th:replace="~{elements :: panel ('temp', 'Temperature', ~{:: temp-body})}"><th:block th:ref="temp-body">
+    <script src="temp.js" type="module"></script>
+
+    <div th:replace="~{elements :: group ('temp-temps', ~{:: temp-temps-body})}"><th:block th:ref="temp-temps-body">
+        <div th:replace="~{elements :: dynamic-data ('temp-temp')}"></div>
+    </th:block></div>
+</th:block></div>
