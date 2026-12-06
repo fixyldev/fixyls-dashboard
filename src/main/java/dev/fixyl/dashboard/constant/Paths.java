@@ -8,6 +8,7 @@ public final class Paths {
     public static final String PROC_KERNEL_HOSTNAME = "proc/sys/kernel/hostname";
     public static final String PROC_KERNEL_RELEASE = "proc/sys/kernel/osrelease";
     public static final String PROC_MEMINFO = "proc/meminfo";
+    public static final String PROC_MOUNTS = "proc/1/mounts";
     public static final String PROC_STAT = "proc/stat";
 
     public static final String RUN_SHUTDOWN_DIR = "run/systemd/shutdown";
