@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import dev.fixyl.dashboard.file.MountsFile;
@@ -28,6 +29,9 @@ public class StorageProvider {
         "exfat"
     );
 
+    @Value("${fixyls-dashboard.path.host-root-dir}")
+    private Path hostRootDir;
+
     private final MountsFile mountsFile;
 
     public StorageProvider(final MountsFile mountsFile) {
@@ -43,8 +47,10 @@ public class StorageProvider {
     }
 
     public Optional<FileStoreStats> getFileStoreStats(final Path pathOfFileStore) {
+        Path correctedPathOfFileStore = prependHostRoot(pathOfFileStore);
+
         try {
-            FileStore fileStore = Files.getFileStore(pathOfFileStore);
+            FileStore fileStore = Files.getFileStore(correctedPathOfFileStore);
 
             return Optional.of(new FileStoreStats(
                 fileStore.getTotalSpace(),
@@ -57,5 +63,14 @@ public class StorageProvider {
     }
 
     public static record FileStoreStats(long totalSpace, long unallocatedSpace, long usableSpace) {}
+
+    private Path prependHostRoot(final Path anyPath) {
+        if (anyPath.getRoot() == null) {
+            return hostRootDir.resolve(anyPath);
+        }
+
+        Path relativePath = anyPath.getRoot().relativize(anyPath);
+        return hostRootDir.resolve(relativePath);
+    }
 
 }
