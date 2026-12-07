@@ -1,0 +1,8 @@
+- Initial release
+- Added basic monitoring of:
+  - System: hostname, uptime, scheduled shutdowns, os and kernel
+  - CPU: model, socket/core/thread count, min/max/base/current clock speeds and caches
+  - Memory: total/used/free RAM, total/used swap
+  - Storage: all reasonable mounts with their total capacity and how much space is left
+  - Temperature: all easy to access temp sensors with their current readings
+- Not all data might be available though (depending on your system and deployment configuration)
