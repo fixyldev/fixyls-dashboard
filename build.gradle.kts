@@ -1,6 +1,6 @@
 plugins {
     java
-    id("org.springframework.boot") version "4.1.0"
+    id("org.springframework.boot") version "4.1.3"
     id("io.spring.dependency-management") version "1.1.7"
 }
 
@@ -38,7 +38,7 @@ dependencies {
     implementation("org.apache.commons:commons-configuration2:2.15.1")
     implementation("commons-beanutils:commons-beanutils:1.11.0")  // Dependency of commons-configuration2
 
-    testImplementation("com.google.jimfs:jimfs:1.3.0")
+    testImplementation("com.google.jimfs:jimfs:1.3.2")
 }
 
 tasks.withType<Test> {
