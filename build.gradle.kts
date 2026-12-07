@@ -41,6 +41,12 @@ dependencies {
     testImplementation("com.google.jimfs:jimfs:1.3.2")
 }
 
+tasks.named<ProcessResources>("processResources") {
+    from(layout.projectDirectory.file("LICENSE")) {
+        into("static")
+    }
+}
+
 tasks.withType<Test> {
     useJUnitPlatform()
 }
