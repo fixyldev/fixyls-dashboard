@@ -26,7 +26,8 @@ body {
 }
 
 img {
-    image-rendering: pixelated;
+    width: 64px;
+    height: auto;
     border-radius: 8px;
 }
 
@@ -109,6 +110,10 @@ p {
 }
 
 @media (max-width: 768px) {
+    #title {
+        margin-top: 32px;
+    }
+
     #container {
         padding: 8px 8px 0px;
     }
