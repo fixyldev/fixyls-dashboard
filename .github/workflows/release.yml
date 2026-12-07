@@ -74,7 +74,7 @@ jobs:
             echo "is_prerelease=false" >> "$GITHUB_OUTPUT"
           fi
 
-  test-and-build:
+  ci:
     needs: validate-version
     if: needs.validate-version.outputs.release_exists == 'false'
     uses: ./.github/workflows/ci.yml
@@ -82,7 +82,7 @@ jobs:
   publish:
     needs:
       - validate-version
-      - test-and-build
+      - ci
     if: needs.validate-version.outputs.release_exists == 'false'
     runs-on: ubuntu-latest
     permissions:
@@ -130,7 +130,7 @@ jobs:
   create-release:
     needs:
       - validate-version
-      - test-and-build
+      - ci
       - publish
     if: needs.validate-version.outputs.release_exists == 'false'
     runs-on: ubuntu-latest
