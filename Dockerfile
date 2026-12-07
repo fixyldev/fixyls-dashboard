@@ -14,7 +14,7 @@ RUN ./gradlew dependencies --no-daemon
 # Build jar
 COPY src ./src
 COPY LICENSE .
-RUN ./gradlew bootJar --no-daemon -x test
+RUN ./gradlew build --no-daemon
 
 ##### RUN STAGE #####
 FROM eclipse-temurin:25-jre-alpine
