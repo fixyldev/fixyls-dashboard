@@ -5,7 +5,7 @@ WORKDIR /app
 # Copy build configuration
 COPY gradlew .
 COPY gradle ./gradle
-COPY build.gradle.kts settings.gradle.kts ./
+COPY build.gradle.kts settings.gradle.kts gradle.properties ./
 
 # Fetch dependencies
 RUN chmod +x gradlew
@@ -13,6 +13,7 @@ RUN ./gradlew dependencies --no-daemon
 
 # Build jar
 COPY src ./src
+COPY LICENSE .
 RUN ./gradlew bootJar --no-daemon -x test
 
 ##### RUN STAGE #####
