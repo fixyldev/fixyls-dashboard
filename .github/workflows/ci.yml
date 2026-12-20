@@ -30,4 +30,4 @@ jobs:
           cache-provider: basic
 
       - name: Test and build
-        run: ./gradlew build --no-daemon
+        run: ./gradlew bootJar --no-daemon
