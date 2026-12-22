@@ -29,7 +29,7 @@ public class StorageProvider {
         "exfat"
     );
 
-    @Value("${fixyls-dashboard.path.host-root-dir}")
+    @Value("${fixyls-dashboard.host.root-dir}")
     private Path hostRootDir;
 
     private final MountsFile mountsFile;

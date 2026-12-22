@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class RootDirectoryPathResolver implements PathResolver {
 
-    @Value("${fixyls-dashboard.path.host-root-dir}")
+    @Value("${fixyls-dashboard.host.root-dir}")
     private Path rootDir;
 
     @Override

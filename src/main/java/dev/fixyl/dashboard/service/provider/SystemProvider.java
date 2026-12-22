@@ -12,6 +12,7 @@ import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import dev.fixyl.dashboard.file.OSReleaseFile;
@@ -36,6 +37,9 @@ public class SystemProvider {
     private final Path shutdownDir;
     private final Path shutdownScheduleFile;
     private final Path rebootRequiredFile;
+
+    @Value("${fixyls-dashboard.host.hostname}")
+    private String hostname;
 
     public SystemProvider(
         final OSReleaseFile osReleaseFile,
@@ -63,6 +67,10 @@ public class SystemProvider {
     }
 
     public Optional<String> getHostname() {
+        if (!hostname.isBlank()) {
+            return Optional.of(hostname);
+        }
+
         return FileUtils.readFileOrEmpty(hostnameFile);
     }
 

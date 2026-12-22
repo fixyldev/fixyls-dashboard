@@ -1,9 +1,14 @@
 {
     "properties": [
         {
-            "name": "fixyls-dashboard.path.host-root-dir",
+            "name": "fixyls-dashboard.host.hostname",
+            "type": "java.lang.String",
+            "description": "The hostname of the host."
+        },
+        {
+            "name": "fixyls-dashboard.host.root-dir",
             "type": "java.nio.file.Path",
-            "description": "The mount point of the host's root filesystem."
+            "description": "The path to the host's root filesystem."
         }
     ]
 }
