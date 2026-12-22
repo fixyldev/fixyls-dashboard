@@ -14,7 +14,7 @@ docker run -d \
   -p 8080:8080/tcp \
   -v /:/host:ro \
   --restart unless-stopped \
-  ghcr.io/fixyldev/fixyls-dashboard:0.1.0-beta.2
+  ghcr.io/fixyldev/fixyls-dashboard:0.1.0-beta.3
 ```
 
 ### Compose
@@ -22,7 +22,7 @@ docker run -d \
 ```yml
 services:
   fixyls-dashboard:
-    image: ghcr.io/fixyldev/fixyls-dashboard:0.1.0-beta.2
+    image: ghcr.io/fixyldev/fixyls-dashboard:0.1.0-beta.3
     container_name: fixyls-dashboard
     ports:
       - 8080:8080/tcp
