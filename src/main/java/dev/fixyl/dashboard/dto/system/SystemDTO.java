@@ -7,5 +7,6 @@ public record SystemDTO(
     @Nullable String kernel,
     @Nullable String hostname,
     @Nullable Long bootTime,
-    @Nullable ShutdownDTO shutdown
+    @Nullable ShutdownDTO shutdown,
+    boolean rebootRequired
 ) {}

@@ -2,6 +2,7 @@ package dev.fixyl.dashboard.service.provider;
 
 import static dev.fixyl.dashboard.constant.Paths.PROC_KERNEL_HOSTNAME;
 import static dev.fixyl.dashboard.constant.Paths.PROC_KERNEL_RELEASE;
+import static dev.fixyl.dashboard.constant.Paths.RUN_REBOOT_REQUIRED;
 import static dev.fixyl.dashboard.constant.Paths.RUN_SHUTDOWN_DIR;
 import static dev.fixyl.dashboard.constant.Paths.RUN_SHUTDOWN_SCHEDULED;
 
@@ -29,6 +30,7 @@ public class SystemProvider {
     private final Path hostnameFile;
     private final Path shutdownDir;
     private final Path shutdownScheduleFile;
+    private final Path rebootRequiredFile;
 
     public SystemProvider(OSReleaseFile osReleaseFile, StatFile statFile, ShutdownFile shutdownFile, PathResolver pathResolver) {
         this.osReleaseFile = osReleaseFile;
@@ -39,6 +41,7 @@ public class SystemProvider {
         this.hostnameFile = pathResolver.resolve(PROC_KERNEL_HOSTNAME);
         this.shutdownDir = pathResolver.resolve(RUN_SHUTDOWN_DIR);
         this.shutdownScheduleFile = pathResolver.resolve(RUN_SHUTDOWN_SCHEDULED);
+        this.rebootRequiredFile = pathResolver.resolve(RUN_REBOOT_REQUIRED);
     }
 
     public Optional<String> getKernelVersion() {
@@ -79,6 +82,10 @@ public class SystemProvider {
 
     public Optional<String> getShutdownMessage() {
         return shutdownFile.getMessage();
+    }
+
+    public boolean isRebootRequired() {
+        return Files.exists(rebootRequiredFile);
     }
 
 }

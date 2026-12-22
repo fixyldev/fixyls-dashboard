@@ -11,6 +11,7 @@ public final class Paths {
     public static final String PROC_MOUNTS = "proc/1/mounts";
     public static final String PROC_STAT = "proc/stat";
 
+    public static final String RUN_REBOOT_REQUIRED = "run/reboot-required";
     public static final String RUN_SHUTDOWN_DIR = "run/systemd/shutdown";
     public static final String RUN_SHUTDOWN_SCHEDULED = "run/systemd/shutdown/scheduled";
 

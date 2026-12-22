@@ -44,7 +44,7 @@ function updateStatus(data) {
     setElementVisibility("system-status", visible);
     if (!visible) { return; }
 
-    uptime.setBaseData(data.bootTime);
+    uptime.setBaseData([data.bootTime, data.rebootRequired ?? false]);
     shutdown.setBaseData(data.shutdown);
 }
 
@@ -61,10 +61,11 @@ function updateInfo(data) {
     kernel.update(data.kernel);
 }
 
-function uptimeProcessor(bootTime) {
+function uptimeProcessor([bootTime, rebootRequired]) {
     const nowSeconds = Math.floor(Date.now() / 1000);
     const timeDiff = Math.abs(nowSeconds - bootTime);
-    return secondsToString(timeDiff);
+    return secondsToString(timeDiff)
+        + (rebootRequired ? " - reboot required" : "");
 }
 
 function shutdownProcessor(shutdownStruct) {

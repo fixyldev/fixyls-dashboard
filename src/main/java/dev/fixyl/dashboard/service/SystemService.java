@@ -51,7 +51,8 @@ public class SystemService {
             systemProvider.getKernelVersion().orElse(null),
             systemProvider.getHostname().orElse(null),
             systemProvider.getBootTime().orElse(null),
-            buildShutdownDTO()
+            buildShutdownDTO(),
+            systemProvider.isRebootRequired()
         );
     }
 
