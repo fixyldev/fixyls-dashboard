@@ -1,3 +1,3 @@
-- Update to Spring Boot 4.1.4
-- Requesting a resource that doesn't exist returns an empty 404 response now
-- Added a page footer with the app's version, license and a link to GitHub
+- It is now displayed whether a reboot is required
+- The displayed hostname can now be specified
+- Fixed escape sequences being visible in shutdown message
