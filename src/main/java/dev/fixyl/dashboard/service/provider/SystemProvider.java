@@ -9,6 +9,8 @@ import static dev.fixyl.dashboard.constant.Paths.RUN_SHUTDOWN_SCHEDULED;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Optional;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.springframework.stereotype.Component;
 
@@ -22,6 +24,9 @@ import dev.fixyl.dashboard.util.ParseUtils;
 @Component
 public class SystemProvider {
 
+    private static final Pattern SHUTDOWN_MSG_ESCAPE_PATTERN
+        = Pattern.compile("\\\\x([0-9A-Fa-f]{2})");
+
     private final OSReleaseFile osReleaseFile;
     private final StatFile statFile;
     private final ShutdownFile shutdownFile;
@@ -32,7 +37,12 @@ public class SystemProvider {
     private final Path shutdownScheduleFile;
     private final Path rebootRequiredFile;
 
-    public SystemProvider(OSReleaseFile osReleaseFile, StatFile statFile, ShutdownFile shutdownFile, PathResolver pathResolver) {
+    public SystemProvider(
+        final OSReleaseFile osReleaseFile,
+        final StatFile statFile,
+        final ShutdownFile shutdownFile,
+        final PathResolver pathResolver
+    ) {
         this.osReleaseFile = osReleaseFile;
         this.statFile = statFile;
         this.shutdownFile = shutdownFile;
@@ -81,11 +91,26 @@ public class SystemProvider {
     }
 
     public Optional<String> getShutdownMessage() {
-        return shutdownFile.getMessage();
+        return shutdownFile.getMessage().map(this::decodeEscapedMessage);
     }
 
     public boolean isRebootRequired() {
         return Files.exists(rebootRequiredFile);
+    }
+
+    private String decodeEscapedMessage(final String message) {
+        Matcher matcher = SHUTDOWN_MSG_ESCAPE_PATTERN.matcher(message);
+
+        return matcher.replaceAll(matchResult -> {
+            String hexNumber = matchResult.group(1);
+            int codePoint = Integer.parseInt(hexNumber, 16);
+
+            if (!Character.isValidCodePoint(codePoint)) {
+                return "";
+            }
+
+            return Character.toString(codePoint);
+        });
     }
 
 }
